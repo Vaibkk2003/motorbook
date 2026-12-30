@@ -1,0 +1,11 @@
+{
+  "name": "Motorbook — Vehicle Care",
+  "short_name": "Motorbook",
+  "description": "Keep vehicle service history, insurance dates, and important documents together.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#172821",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
