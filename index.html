@@ -13,7 +13,9 @@
 <section id="services" class="page"><div class="section-head"><div><h2>Service history</h2><div class="sub">A record of maintenance and repairs</div></div><button class="btn primary" data-action="add-service">＋ Log service</button></div><div class="toolbar" style="margin-bottom:12px"><div class="search"><input id="serviceSearch" placeholder="Search service records"></div><select id="serviceVehicleFilter"><option value="">All vehicles</option></select></div><div class="tablewrap"><table><thead><tr><th>Service</th><th>Vehicle</th><th>Date</th><th>Odometer</th><th>Cost</th><th></th></tr></thead><tbody id="serviceRows"></tbody></table><div id="serviceEmpty" class="empty" hidden>No service records yet. Log a service to start your history.</div></div></section>
 <section id="documents" class="page"><div class="section-head"><div><h2>Documents</h2><div class="sub">Find insurance, invoices, registration and more</div></div><button class="btn primary" data-action="add-document">＋ Add document</button></div><div class="toolbar" style="margin-bottom:13px"><div class="search"><input id="docSearch" placeholder="Search documents"></div><select id="docTypeFilter"><option value="">All types</option><option>Insurance</option><option>Service invoice</option><option>Registration</option><option>Other</option></select></div><div class="docgrid" id="docGrid"></div></section></main><nav class="mobilebar" id="mobilenav"><button class="active" data-page="overview"><span>▦</span>Home</button><button data-page="vehicles"><span>◉</span>Vehicles</button><button data-page="services"><span>⚙</span>Services</button><button data-page="documents"><span>▤</span>Docs</button></nav></div>
 <div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h2 id="modalTitle"></h2><button class="close" id="closeModal">×</button></div><form id="modalForm"></form></div></div><div class="toast" id="toast"></div>
-<script>
+<script src="./config.js"></script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const KEY='motorbook.v1', BUCKET='family-documents';
 const cfg=window.MOTORBOOK_CONFIG||{};
 const supabase=(cfg.url&&cfg.anonKey)?createClient(cfg.url,cfg.anonKey):null;
@@ -39,5 +41,6 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{e.preve
 document.getElementById('logoutBtn').addEventListener('click',async()=>{if(supabase)await supabase.auth.signOut()});
 if(supabase){supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>startSession(session),0)});supabase.auth.getSession().then(({data})=>startSession(data.session)).catch(()=>showLogin('Could not contact Supabase. Check your connection.'))}else showLogin();
 </script></body></html>
+
 
 
